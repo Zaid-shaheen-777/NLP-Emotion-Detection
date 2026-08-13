@@ -1,0 +1,523 @@
+/* 
+  NLP Emotion Detection - Modern Professional Stylesheet
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #090D16;
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-card-hover: rgba(31, 41, 55, 0.85);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(99, 102, 241, 0.3);
+  
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --text-subtle: #6B7280;
+
+  /* Primary Accent Gradients */
+  --primary-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%);
+  --primary-hover: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #DB2777 100%);
+  --accent-glow: rgba(139, 92, 246, 0.4);
+
+  /* Emotion Specific Colors */
+  --color-joy: #10B981;
+  --color-joy-bg: rgba(16, 185, 129, 0.15);
+  --color-joy-glow: rgba(16, 185, 129, 0.4);
+
+  --color-anger: #EF4444;
+  --color-anger-bg: rgba(239, 68, 68, 0.15);
+  --color-anger-glow: rgba(239, 68, 68, 0.4);
+
+  --color-sadness: #3B82F6;
+  --color-sadness-bg: rgba(59, 130, 246, 0.15);
+  --color-sadness-glow: rgba(59, 130, 246, 0.4);
+
+  --color-fear: #8B5CF6;
+  --color-fear-bg: rgba(139, 92, 246, 0.15);
+  --color-fear-glow: rgba(139, 92, 246, 0.4);
+
+  --color-disgust: #F59E0B;
+  --color-disgust-bg: rgba(245, 158, 11, 0.15);
+  --color-disgust-glow: rgba(245, 158, 11, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Glassmorphic Main Card */
+.main-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.main-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Header Section */
+.card-header-custom {
+  padding: 2.5rem 2.5rem 1.5rem 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.badge-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #A5B4FC;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.app-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.app-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Card Body Section */
+.card-body-custom {
+  padding: 2.5rem;
+}
+
+/* Form Styling */
+.form-group-custom {
+  margin-bottom: 1.75rem;
+}
+
+.label-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.custom-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.char-counter {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.textarea-wrapper {
+  position: relative;
+}
+
+.custom-textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 1.1rem 1.25rem;
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.custom-textarea:focus {
+  border-color: #8B5CF6;
+  background-color: rgba(15, 23, 42, 0.85);
+  box-shadow: 0 0 0 4px var(--border-glow);
+}
+
+.custom-textarea::placeholder {
+  color: #4B5563;
+}
+
+/* Quick Sample Chips */
+.sample-prompts-container {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sample-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 4px;
+}
+
+.sample-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.sample-chip:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.4);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+/* Action Button */
+.btn-analyze-container {
+  margin: 1.5rem 0 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-analyze {
+  width: 100%;
+  max-width: 320px;
+  padding: 1rem 2rem;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 16px;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 25px -5px var(--accent-glow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-analyze:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px var(--accent-glow);
+}
+
+.btn-analyze:active {
+  transform: translateY(0);
+}
+
+.btn-analyze:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Results Section Header */
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+.results-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Raw Output Container (#system_response) */
+#system_response {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #E2E8F0;
+  min-height: 50px;
+  transition: all 0.3s ease;
+}
+
+#system_response:empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-subtle);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+#system_response:empty::before {
+  content: "Submit text above to see sentiment breakdown...";
+}
+
+/* Visual Metrics Dashboard */
+.visual-dashboard {
+  margin-top: 1.5rem;
+  display: none; /* Shown dynamically via JS */
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dominant Emotion Card Spotlight */
+.dominant-spotlight {
+  background: rgba(17, 24, 39, 0.9);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dominant-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--dominant-accent, var(--primary-gradient));
+}
+
+.dominant-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.dominant-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--dominant-bg, rgba(99, 102, 241, 0.15));
+  box-shadow: 0 0 20px var(--dominant-glow, rgba(99, 102, 241, 0.3));
+}
+
+.dominant-meta-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.dominant-meta-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: var(--dominant-color, var(--text-main));
+}
+
+.dominant-badge {
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--dominant-bg, rgba(99, 102, 241, 0.2));
+  color: var(--dominant-color, #A5B4FC);
+  border: 1px solid var(--dominant-glow, rgba(99, 102, 241, 0.4));
+}
+
+/* Emotion Grid Breakdown */
+.emotions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.emotion-card {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1.2rem;
+  transition: all 0.25s ease;
+}
+
+.emotion-card:hover {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.emotion-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.emotion-card-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-transform: capitalize;
+}
+
+.emotion-card-score {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Specific Progress Fill Colors */
+.fill-joy { background: var(--color-joy); box-shadow: 0 0 10px var(--color-joy-glow); }
+.fill-sadness { background: var(--color-sadness); box-shadow: 0 0 10px var(--color-sadness-glow); }
+.fill-anger { background: var(--color-anger); box-shadow: 0 0 10px var(--color-anger-glow); }
+.fill-fear { background: var(--color-fear); box-shadow: 0 0 10px var(--color-fear-glow); }
+.fill-disgust { background: var(--color-disgust); box-shadow: 0 0 10px var(--color-disgust-glow); }
+
+/* Footer Note */
+.app-footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-subtle);
+  font-size: 0.85rem;
+}
+
+/* Responsive adjust */
+@media (max-width: 640px) {
+  .card-header-custom, .card-body-custom {
+    padding: 1.5rem;
+  }
+  .app-title {
+    font-size: 1.75rem;
+  }
+  .dominant-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .emotions-grid {
+    grid-template-columns: 1fr;
+  }
+}
