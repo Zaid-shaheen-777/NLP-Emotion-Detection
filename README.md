@@ -2,7 +2,10 @@
 
 An AI-powered web application that analyzes customer feedback text to detect expressed emotions (anger, disgust, fear, joy, sadness) and identify the dominant emotion using Watson NLP and Flask.
 
+🌐 **Live Demo on Vercel:** [nlp-emotion-detection.vercel.app](https://nlp-emotion-detection-git-main-zaid-shaheen-777s-projects.vercel.app/)
+
 ---
+
 
 ## 🚀 Features
 
